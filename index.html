@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#3a0714">
+<title>A Little Something for You ❤️</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Georgia,'Times New Roman',serif}
+body{background:#fff7f1;color:#4a1422;overflow:hidden}
+.scene{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .9s,visibility .9s}
+.scene.active{opacity:1;visibility:visible}
+.giftScene{background:radial-gradient(circle at 50% 35%,#641528,#390713 75%);color:#f6d9ad}
+.content{width:min(720px,100%);position:relative;z-index:2}
+.eyebrow{font:10px Arial,sans-serif;letter-spacing:.27em;text-transform:uppercase;color:#d6b27c}
+.script{font-style:italic;font-size:clamp(38px,9vw,64px);color:#e8c58c;margin:15px 0 22px}
+.count{font:clamp(27px,7vw,42px) Arial,sans-serif;color:#f5d9ad;margin:12px 0 18px;font-variant-numeric:tabular-nums}
+.envelopeBtn{display:block;position:relative;z-index:5;margin:0 auto;border:0;background:none;color:inherit;cursor:pointer;padding:12px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;pointer-events:auto;user-select:none}.envelopeBtn *{pointer-events:none}
+.envelope{position:relative;width:min(250px,67vw);height:min(165px,44vw);min-height:125px;margin:auto;background:#78172c;border:1px solid #b77b55;border-radius:7px;box-shadow:0 18px 42px #16000899;overflow:hidden;transition:transform .35s}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49.5%,#a94b58 50%,transparent 50.7%),linear-gradient(215deg,transparent 49.5%,#a94b58 50%,transparent 50.7%);z-index:2}
+.flap{position:absolute;left:0;right:0;top:0;height:60%;background:#92243b;clip-path:polygon(0 0,100% 0,50% 100%);border-bottom:1px solid #c17b69;z-index:3;transform-origin:top;transition:transform .8s}
+.seal{position:absolute;z-index:4;left:50%;top:55%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f7d78c,#a86b26 65%,#6a3513);box-shadow:0 2px 8px #22000a}
+.envelopeBtn:active .envelope{transform:scale(.97)}
+.opened .flap{transform:rotateX(180deg)}
+.tap{font:10px Arial,sans-serif;letter-spacing:.22em;color:#d7b98e;margin-top:18px}
+.newyear{background:linear-gradient(#120b20d9,#120b20ed),url('https://images.unsplash.com/photo-1482517967863-00e15c9b44be?auto=format&fit=crop&w=1400&q=75') center/cover;color:white}
+.newyear h1{font-size:clamp(48px,11vw,86px);line-height:1;margin:15px 0;color:#ffe8c9;text-shadow:0 4px 30px #ffb56b66}
+.tree{font-size:clamp(125px,34vw,230px);line-height:1.1;margin:10px 0;filter:drop-shadow(0 0 28px #ffdb8a88)}
+.sub{font:12px Arial,sans-serif;letter-spacing:.13em;color:#f5d8e7}
+.memories{background:#fff7f1;color:#5a1c2b;overflow-y:auto;display:block;padding:32px 16px 55px}
+.memories .content{margin:0 auto}
+.memories h2{font-style:italic;font-size:clamp(34px,8vw,54px);font-weight:normal;margin:12px 0 25px;color:#6b1d30}
+.memory{max-width:490px;margin:0 auto 34px}
+.memory img{display:block;width:100%;max-height:55vh;object-fit:contain;background:#eadbd5;border-radius:13px;box-shadow:0 12px 30px #5a1c2b22}
+.caption{font:italic 18px Georgia,serif;color:#9b4553;min-height:30px;margin:12px 5px 0;line-height:1.5}
+.smallHint{font:10px Arial,sans-serif;letter-spacing:.12em;color:#a47778}
+.note{font-size:clamp(17px,4.2vw,24px);line-height:1.7;color:#64263b;white-space:pre-line;margin:30px auto 10px;max-width:650px}
+.flower{font-size:clamp(110px,27vw,175px);opacity:0;transform:scale(.12) rotate(-80deg);filter:drop-shadow(0 0 20px #ff8fc4);transition:all 2s cubic-bezier(.2,.8,.2,1);margin:5px auto}
+.flower.show{opacity:1;transform:scale(1) rotate(0)}
+.forever{font:italic 27px Georgia,serif;color:#a12e4b;opacity:0;transition:1.4s;margin-bottom:20px}
+.forever.show{opacity:1}
+#sparkles{position:fixed;inset:0;pointer-events:none;z-index:1}
+@media(max-width:430px){.memories{padding-top:25px}.memory{margin-bottom:27px}.memory img{max-height:48vh}}
+</style>
+</head>
+<body>
+<canvas id="sparkles"></canvas>
+<audio id="music" src="music.mp3" preload="auto" loop></audio>
+
+<section class="scene giftScene active" id="giftScene">
+ <div class="content">
+  <div class="eyebrow">A little something</div>
+  <div class="count" id="count">3</div>
+  <div class="script">just for you</div>
+  <button class="envelopeBtn" id="openEnvelope" aria-label="Open the envelope">
+   <div class="envelope" id="envelope"><div class="flap"></div><div class="seal"></div></div>
+   <div class="tap">TAP THE ENVELOPE TO OPEN IT</div>
+  </button>
+ </div>
+</section>
+
+<section class="scene newyear" id="newyear">
+ <div class="content">
+  <div class="eyebrow">A new chapter begins</div>
+  <h1>Happy<br>New Year</h1>
+  <div class="sub">MAY THIS YEAR BRING US MORE BEAUTIFUL MEMORIES</div>
+  <div class="tree">🎄</div><div class="sub">2027 ✨</div>
+ </div>
+</section>
+
+<section class="scene memories" id="memories">
+ <div class="content">
+  <div class="eyebrow">Every picture holds a little piece of us</div>
+  <h2>Our Best Moments of 2026</h2>
+  <div class="memory"><img src="photos/photo1.jpg" alt="Memory 1"><div class="caption">دي طبعا أول خروجه لينا ومتعرفيش أنا كنت فرحان قد اي واحنا مع بعض وقد اي كنت مستني اليوم دا ومكنتش وصدق ابدا اني معاكي ولوحدنا وانك مش شيفاني غريب ومكنتش مصدق اي حاجه بتحصل بس الي اعرفه اني خرجت معاكي واتبسطا وبعدا اول مره مش بتتنسي ابدا فا هتلاقي الصوره دي كتير😂</div></div>
+  <div class="memory"><img src="photos/photo2.jpg" alt="Memory 2"><div class="caption">وطبعا دي اكتر صوره بتضايقك أنا عارف🙂‍↔️😂 بس انا بحب اشوف كل حالاتك يمكن القى جزء مش هحبه فيكي وبرضو مفيش وهفضل اجبلك الصوره دي لحد ما تبقى بجد 🙈 وهفضل اضايق فيكي حتى لو مش عاجبك خلاص مش بقيتي بتعتي يبقى براحتي 🙂‍↔️🙂‍↔️</div></div>
+  <div class="memory"><img src="photos/photo3.jpg" alt="Memory 3"><div class="caption">ودي بقا من أسعد لحظاتي السنادي ودا لي عشان عملنا حاجات كتير مع بعض يومها لفينا الجامعه وكنا عاملين ماتشينج غير مقصود بس كان تحفه واتشاركنا كل حاجه يومها ما بعض وكمان عدنا التجربه الحلوه الاولى (بس مش هقول اي الي ضايقني يومها🙄" عشان مش بحب كدا " ) وكمان صورنا تيك توك مع بعض فا كان يوم حلو وهنكرره تاني 😊</div></div>
+  <div class="memory"><img src="photos/photo4.jpg" alt="Memory 4"><div class="caption">وطبعا هنا عايزا تبقي حلوه لوحدك ماااشي مش هتكلم الصراحه بشعري دا 😂 بس عادي بقا كانت لحظه حلوه لما كنا مع بعض( واه متخافيش سرك في بير مش هقول لحد 😉  ) وكمان شوفي بنضحك ازاي هنا من الفرحه يارب نفضل كدا علي طول 😊</div></div>
+  <div class="memory"><img src="photos/photo5.jpg" alt="Memory 5"><div class="caption">طبعا دي من اكتر الصور الي بحبها مش عارف ليه بس حبيت الصوره دي يمكن عشان اول مره نبص لبعض بالتركيز دا ممكن مش عارف بس انا بحبها خصوصا أن بعدها شوفت ضحكتك الي من القلب بجد وكنا بنضحك وبنهزر ❤️❤️</div></div>
+  <div class="memory"><img src="photos/photo6.jpg" alt="Memory 6"><div class="caption">دي بقا اول هديه مني ليكي واحنا مع بعض وحرفيا أنا مفكرتش أنا لقيتك احنا طالعين بصيتي كدا عليها بالراحه وحسيت انك عايزا وحده فا من غير تفكير رجلي خدتني لهناك وكمان للحق أنا شفتها من اول ما دخلت الجامعه فا كنت هجيب واصريت نعدي من هناك وانتي مش عايزه تروحي 🙄 كنتي هتضيعيها عليكي  بس اتمني تكون عجبتك والخضه تكون حلوه</div></div>
+  <div class="note" id="typed"></div>
+  <div class="flower" id="flower">🌷</div>
+  <div class="forever" id="forever">I love you forever 🌹</div>
+ </div>
+</section>
+
+<script>
+const scenes=['giftScene','newyear','memories'].map(id=>document.getElementById(id));
+function showScene(index){scenes.forEach((s,i)=>s.classList.toggle('active',i===index));}
+// Countdown: 3 -> 2 -> 1, then stay at 1.
+let count=3;
+const countEl=document.getElementById('count');
+countEl.textContent='3';
+const counter=setInterval(()=>{
+  count--;
+  countEl.textContent=String(count);
+  if(count<=1) clearInterval(counter);
+},1000);
+
+const music=document.getElementById('music');
+// Resolve the MP3 beside this HTML file (works on GitHub Pages too).
+music.src=new URL('./music.mp3', document.baseURI).href;
+let opened=false;
+const openButton=document.getElementById('openEnvelope');
+function openEnvelopeNow(){
+ if(opened)return;
+ opened=true;
+ // Start audio synchronously inside the user's tap gesture (mobile-friendly).
+ music.volume=1;
+ const playAttempt=music.play();
+ if(playAttempt && typeof playAttempt.catch==='function'){
+   playAttempt.catch(error=>{
+     console.error('Could not play music.mp3:', error);
+     const hint=document.createElement('div');
+     hint.textContent='Music could not load. Check that music.mp3 is beside index.html.';
+     hint.style.cssText='margin:12px auto;color:#f5d9ad;font:12px Arial,sans-serif;max-width:280px';
+     document.querySelector('.giftScene .content').appendChild(hint);
+   });
+ }
+ document.getElementById('envelope').classList.add('opened');
+ setTimeout(()=>showScene(1),850);
+ setTimeout(()=>{showScene(2);startLetter();},6100);
+}
+// click works for mouse and touch; pointerup is a fallback for mobile browsers.
+openButton.addEventListener('click',openEnvelopeNow);
+openButton.addEventListener('pointerup',openEnvelopeNow);
+
+const message="Happy New Year, my love ❤️\n\nMy love,\n \ أنا مبسوط اوي وانا معاكي وفرحان وبجد بجد دي من احلى سنين حياتي عشان كنتي معايا واول مره احسن أن ليا لازمه وبجد في حد فارق معاه وجودي بجد وكمان حد بيحبني وبيخاف عليا وعلي زعلي وعلي تعبي كمان فا بجد دي من احلى سنين حياتي وان شاء الله مش الاخيره وكمان سنه عدت بحلوه ومرها فرحها وحزنها وبدروسها كمان فا نتعلم من الي فات ونركز علي الي جاي وكمان دي كل ذكرياتنا هنا مع بعض كنت اتمني يبقو اكتر بس ملحوقه نعوضها في السنين الي جايه مع بعض ونعيش دائما كدا كويسين بنحب بعض بنخاف علي بعض ونزهق بعض ومع قدوم سنه جديده اتمني متكونيش زعلانه مني ولا متضايقه وعايزك تعرفي حاجه اني بحبك ومقدرش اعيش من غيرك وانك نورتي حياتي كلها الي كانت مضلمه قبلك ويارب دايما تفضلي فرحانه وسعيديه وان شاء الله هفضل افرحك علي طول ومش هسيبك زعلانه ابدا وزي ما قولتلك قبل كدا أنا راجل ليكي مش عليكي \n\n اتمني حاجه نفسك نحققها او تحققيها في السنه الجديده\n\n You mean Everythinke for me, Honey ❤️🌹";
+let letterStarted=false;
+function startLetter(){
+ if(letterStarted)return;letterStarted=true;
+ const typed=document.getElementById('typed'),flower=document.getElementById('flower'),forever=document.getElementById('forever');
+ let i=0;const timer=setInterval(()=>{typed.textContent=message.slice(0,i++);if(i>message.length){clearInterval(timer);setTimeout(()=>{flower.classList.add('show');setTimeout(()=>forever.classList.add('show'),1200);},700);}},42);
+}
+const canvas=document.getElementById('sparkles'),ctx=canvas.getContext('2d');let dots=[];
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight;dots=Array.from({length:42},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.5+.3,s:Math.random()*.35+.1,a:Math.random()*6.28}));}
+function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);for(const d of dots){d.y-=d.s;d.a+=.025;if(d.y<0)d.y=canvas.height;ctx.globalAlpha=.2+.5*(Math.sin(d.a)+1)/2;ctx.fillStyle='#ffe8c8';ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;requestAnimationFrame(draw);}
+addEventListener('resize',resize);resize();draw();
+</script>
+</body></html>
